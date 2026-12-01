@@ -11,6 +11,8 @@ GATE_MAX = 200
 
 def main() -> None:
     text = LINE.strip()
+    if not text:
+        raise SystemExit("entry is only white space; the gate requires text")
     size = len(text)
     if not GATE_MIN <= size <= GATE_MAX:
         raise SystemExit(f"entry is {size} chars; the gate allows {GATE_MIN}-{GATE_MAX}")
